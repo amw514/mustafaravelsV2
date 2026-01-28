@@ -292,6 +292,19 @@
         display: inline-block;
       }
 
+      /* Ensure headings are readable on dark backgrounds */
+      .hajj-section h2,
+      .hajj-section h3,
+      .ziarat-section h2,
+      .ziarat-section h3,
+      .special-offers h2,
+      .special-offers h3,
+      footer h2,
+      footer h3 {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
       /* Destination Grid */
       .destinations-grid {
         display: grid;
@@ -572,6 +585,184 @@
         left: 0;
       }
 
+      /* Exclusive Flight Deals */
+      .exclusive-deals {
+        background: radial-gradient(circle at top left, #ffffff 0%, #e8f4fd 40%, #dde9f7 100%);
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .exclusive-deals::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(52, 152, 219, 0.15);
+        filter: blur(2px);
+        pointer-events: none;
+      }
+
+      .exclusive-deals::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: -80px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(44, 62, 80, 0.12);
+        filter: blur(4px);
+        pointer-events: none;
+      }
+
+      .exclusive-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .exclusive-container h2 {
+        font-size: 2.1rem;
+        letter-spacing: 1px;
+      }
+
+      .exclusive-subtitle {
+        color: #555;
+        margin-top: 0.75rem;
+        font-size: 1rem;
+      }
+
+      .exclusive-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-top: 2.5rem;
+      }
+
+      .exclusive-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f7fbff 50%, #eef5ff 100%);
+        border-radius: 16px;
+        padding: 26px 24px 22px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+        position: relative;
+        text-align: left;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+
+      .exclusive-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+        border-color: rgba(52, 152, 219, 0.4);
+      }
+
+      .exclusive-tag {
+        position: absolute;
+        top: -14px;
+        left: 24px;
+        background: linear-gradient(135deg, #e67e22, #e74c3c);
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        box-shadow: 0 6px 14px rgba(231, 76, 60, 0.4);
+      }
+
+      .exclusive-airline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .exclusive-airline-name {
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        font-size: 0.95rem;
+        color: var(--primary);
+      }
+
+      .exclusive-airline-badge {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(44, 62, 80, 0.2);
+        color: rgba(44, 62, 80, 0.8);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .exclusive-route {
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 1rem;
+      }
+
+      .exclusive-route span {
+        font-size: 0.85rem;
+        color: #888;
+        margin-left: 6px;
+      }
+
+      .exclusive-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 10px 0 6px;
+      }
+
+      .exclusive-price-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #777;
+      }
+
+      .exclusive-price {
+        font-size: 1.6rem;
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      .exclusive-price span {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #777;
+        margin-left: 2px;
+      }
+
+      .exclusive-baggage {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 6px;
+      }
+
+      .exclusive-availability {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .exclusive-card .btn {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+        border-radius: 999px;
+      }
+
       /* Special Offers */
       .special-offers {
         background: var(--primary);
@@ -838,6 +1029,10 @@
         .offer-card {
           width: 100%;
           max-width: 300px;
+        }
+
+        .exclusive-grid {
+          grid-template-columns: 1fr;
         }
 
         .contact-grid {
@@ -1151,7 +1346,7 @@
               hotels and resorts.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I%20need%20help%20with%20hotel%20reservation"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I%20need%20help%20with%20hotel%20reservation"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> WhatsApp Us</a
             >
@@ -1166,7 +1361,7 @@
               worldwide.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I%20need%20a%20flight%20ticket%20quotation"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I%20need%20a%20flight%20ticket%20quotation"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> WhatsApp Us</a
             >
@@ -1181,7 +1376,7 @@
               countries.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I%20need%20a%20bus%20ticket%20quotation"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I%20need%20a%20bus%20ticket%20quotation"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> WhatsApp Us</a
             >
@@ -1196,7 +1391,7 @@
               included.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I%20need%20information%20about%20tour%20packages"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I%20need%20information%20about%20tour%20packages"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> WhatsApp Us</a
             >
@@ -1396,7 +1591,7 @@
               <li>Basic guidance services</li>
             </ul>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Hajj/Umrah%20package"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Hajj/Umrah%20package"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Book Now</a
             >
@@ -1415,7 +1610,7 @@
               <li>Enhanced guidance services</li>
             </ul>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Plus%20Hajj/Umrah%20package"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Plus%20Hajj/Umrah%20package"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Book Now</a
             >
@@ -1433,7 +1628,7 @@
               <li>Airport transfers</li>
             </ul>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Business%20Class%20Hajj/Umrah%20package"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Business%20Class%20Hajj/Umrah%20package"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Book Now</a
             >
@@ -1465,7 +1660,7 @@
               <li>Special Ashura/Arbaeen arrangements</li>
             </ul>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Ziarat%20package%20for%20Karbala/Najaf"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Economy%20Ziarat%20package%20for%20Karbala/Najaf"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Book Now</a
             >
@@ -1485,9 +1680,47 @@
               <li>Priority access to shrines</li>
             </ul>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%205-Star%20Ziarat%20package%20for%20Karbala/Najaf"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%205-Star%20Ziarat%20package%20for%20Karbala/Najaf"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Book Now</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exclusive Flight Deals Section -->
+    <section class="exclusive-deals" id="exclusive-deals">
+      <div class="exclusive-container">
+        <h2>Exclusive Flight Deals</h2>
+        <p class="exclusive-subtitle">
+          Special offers from Barcelona to Pakistan and worldwide destinations
+        </p>
+        <div class="exclusive-grid">
+          <div class="exclusive-card">
+            <div class="exclusive-tag">Exclusive</div>
+            <h3>ETIHAD AIRWAYS</h3>
+            <p class="exclusive-route">Barcelona &rarr; Lahore</p>
+            <p class="exclusive-price">&euro; 580</p>
+            <p class="exclusive-baggage">40KG CHECK-IN | 7KG HAND CARRY</p>
+            <p class="exclusive-availability">Limited Seats Available</p>
+            <a
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Etihad%20Barcelona%20to%20Lahore%20exclusive%20flight%20deal"
+              class="btn"
+              >Book Now</a
+            >
+          </div>
+          <div class="exclusive-card">
+            <div class="exclusive-tag">Exclusive</div>
+            <h3>ETIHAD AIRWAYS</h3>
+            <p class="exclusive-route">Barcelona &rarr; Islamabad</p>
+            <p class="exclusive-price">&euro; 585</p>
+            <p class="exclusive-baggage">40KG CHECK-IN | 7KG HAND CARRY</p>
+            <p class="exclusive-availability">Limited Seats Available</p>
+            <a
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Etihad%20Barcelona%20to%20Islamabad%20exclusive%20flight%20deal"
+              class="btn"
+              >Book Now</a
             >
           </div>
         </div>
@@ -1507,7 +1740,7 @@
               December 2023.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Philippines%20special%20offer"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Philippines%20special%20offer"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Inquire</a
             >
@@ -1519,7 +1752,7 @@
               before November 2023.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Latin%20America%20special%20offer"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Latin%20America%20special%20offer"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Inquire</a
             >
@@ -1531,7 +1764,7 @@
               connections.
             </p>
             <a
-              href="https://wa.me/346114732117?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Pakistan%20special%20offer"
+              href="https://wa.me/34611473217?text=Hi%20Mustafa%20Travels,%20I'm%20interested%20in%20the%20Pakistan%20special%20offer"
               class="whatsapp-btn"
               ><i class="fab fa-whatsapp"></i> Inquire</a
             >
@@ -1575,7 +1808,7 @@
             </div>
             <div>
               <strong>WhatsApp for Quotations:</strong><br />
-              +34-6114732117
+             +34611473217
             </div>
           </div>
           <div class="contact-item">
@@ -1588,7 +1821,7 @@
               +34-631984997
             </div>
           </div>
-          <a href="https://wa.me/346114732117" class="whatsapp-btn"
+          <a href="https://wa.me/34611473217" class="whatsapp-btn"
             ><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a
           >
         </div>
@@ -1650,7 +1883,7 @@
         </div>
         <div class="footer-col">
           <h3>Contact Info</h3>
-          <p><i class="fas fa-phone"></i> +34-6114732117</p>
+          <p><i class="fas fa-phone"></i> +34611473217</p>
           <p><i class="fas fa-envelope"></i> Mustafatravelstours@gmail.com</p>
           <p>
             <i class="fas fa-map-marker-alt"></i> Rambla Badal 141-A Near Bus
