@@ -1,6 +1,9 @@
-// Admin session token: an HMAC of a fixed label keyed by ADMIN_SECRET.
-// Rotating ADMIN_SECRET signs everyone out. Works in the proxy and in Node.
+// Admin session token: "<issuedAt>.<HMAC(issuedAt)>" keyed by ADMIN_SECRET.
+// Each login gets its own token, and a token stops working after
+// SESSION_MAX_AGE even if the cookie is kept. Rotating ADMIN_SECRET signs
+// everyone out at once. Works in the proxy and in Node.
 export const ADMIN_COOKIE = "mt_admin";
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 14; // seconds
 
 async function hmac(key: string, data: string) {
   const k = await crypto.subtle.importKey(
@@ -14,13 +17,28 @@ async function hmac(key: string, data: string) {
   return Buffer.from(sig).toString("base64url");
 }
 
-export async function sessionToken() {
-  const secret = process.env.ADMIN_SECRET;
-  if (!secret) throw new Error("ADMIN_SECRET is not set");
-  return hmac(secret, "mustafa-admin-v1");
+// Constant-time string comparison (avoids leaking how many characters match).
+function safeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
 
-export async function isValidSession(token: string | undefined) {
-  if (!token || !process.env.ADMIN_SECRET) return false;
-  return token === (await sessionToken());
+export async function sessionToken(now: number) {
+  const secret = process.env.ADMIN_SECRET;
+  if (!secret) throw new Error("ADMIN_SECRET is not set");
+  const issuedAt = Math.floor(now / 1000);
+  return `${issuedAt}.${await hmac(secret, `mustafa-admin-v2:${issuedAt}`)}`;
+}
+
+export async function isValidSession(token: string | undefined, now: number) {
+  const secret = process.env.ADMIN_SECRET;
+  if (!token || !secret) return false;
+  const [issued, sig] = token.split(".");
+  const issuedAt = Number(issued);
+  if (!Number.isInteger(issuedAt) || !sig) return false;
+  const age = now / 1000 - issuedAt;
+  if (age < -60 || age > SESSION_MAX_AGE) return false;
+  return safeEqual(sig, await hmac(secret, `mustafa-admin-v2:${issuedAt}`));
 }

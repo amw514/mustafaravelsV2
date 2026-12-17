@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { timingSafeEqual } from "node:crypto";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { api, fetchMutation } from "@/lib/convex-server";
-import { ADMIN_COOKIE, isValidSession, sessionToken } from "@/lib/admin-session";
+import { ADMIN_COOKIE, SESSION_MAX_AGE, isValidSession, sessionToken } from "@/lib/admin-session";
 import { locales } from "@/i18n/routing";
 import { roomTypes, type Service } from "@/lib/trip-request";
 
@@ -20,7 +20,7 @@ function secret() {
 // because server actions can be called directly.
 export async function requireAdmin() {
   const jar = await cookies();
-  if (!(await isValidSession(jar.get(ADMIN_COOKIE)?.value))) redirect("/admin/login");
+  if (!(await isValidSession(jar.get(ADMIN_COOKIE)?.value, Date.now()))) redirect("/admin/login");
   return secret();
 }
 
@@ -33,14 +33,18 @@ export async function login(_prev: FormResult, formData: FormData): Promise<Form
     expected.length > 0 &&
     given.length === expected.length &&
     timingSafeEqual(given, expected);
-  if (!ok) return { error: "Wrong password." };
+  if (!ok) {
+    // Slow down password guessing: every wrong attempt costs ~1.5 s.
+    await new Promise((r) => setTimeout(r, 1500));
+    return { error: "Wrong password." };
+  }
 
-  (await cookies()).set(ADMIN_COOKIE, await sessionToken(), {
+  (await cookies()).set(ADMIN_COOKIE, await sessionToken(Date.now()), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/admin",
-    maxAge: 60 * 60 * 24 * 14,
+    maxAge: SESSION_MAX_AGE,
   });
   redirect("/admin");
 }

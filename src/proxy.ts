@@ -10,7 +10,7 @@ export default async function proxy(req: NextRequest) {
 
   if (pathname.startsWith("/admin")) {
     if (pathname === "/admin/login") return NextResponse.next();
-    const ok = await isValidSession(req.cookies.get(ADMIN_COOKIE)?.value);
+    const ok = await isValidSession(req.cookies.get(ADMIN_COOKIE)?.value, Date.now());
     if (!ok) return NextResponse.redirect(new URL("/admin/login", req.url));
     return NextResponse.next();
   }
