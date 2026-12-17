@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Circle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { api, fetchQuery } from "@/lib/convex-server";
 import { requireAdmin, seedCatalogue } from "../actions";
 
@@ -21,14 +21,6 @@ export default async function Overview() {
     { label: "Live packages", value: `${s.published}/${s.packages}`, href: "/admin/packages" },
   ];
 
-  const setup = [
-    { done: s.setup.taxId, label: "Add the company CIF for the legal pages", href: "/admin/settings" },
-    { done: s.setup.aboutPhoto, label: "Upload your photo for the About section", href: "/admin/about" },
-    { done: s.setup.hasPackagesPrices, label: "Add room prices (quad / triple / double) to packages", href: "/admin/packages" },
-    { done: Boolean(process.env.GOOGLE_MAPS_API_KEY), label: "Add GOOGLE_MAPS_API_KEY to show live Google reviews", href: "/admin/reviews" },
-    { done: Boolean(process.env.NEXT_PUBLIC_SITE_URL), label: "Set NEXT_PUBLIC_SITE_URL to the real domain before launch", href: null },
-  ];
-  const todo = setup.filter((x) => !x.done);
 
   return (
     <>
@@ -95,21 +87,6 @@ export default async function Overview() {
           </ul>
         </section>
       </div>
-
-      {todo.length > 0 && (
-        <section className="mt-10 max-w-2xl rounded-xl border border-line bg-card p-5">
-          <h2 className="font-medium">Before launch</h2>
-          <ul className="mt-3 grid gap-2 text-sm">
-            {setup.map((x) => (
-              <li key={x.label} className={`flex items-center gap-2.5 ${x.done ? "text-muted line-through" : ""}`}>
-                {x.done ? <Check size={16} className="text-accent" /> : <Circle size={16} className="text-muted" />}
-                {x.href && !x.done ? <Link href={x.href} className="underline underline-offset-4 hover:text-accent">{x.label}</Link> : x.label}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-xs text-muted">Items without a link are settings in the .env.local file (and in Vercel when deploying).</p>
-        </section>
-      )}
     </>
   );
 }
