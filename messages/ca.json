@@ -187,7 +187,25 @@
     "nationality": "Nacionalitat",
     "nationalityPlaceholder": "p. ex. pakistanesa",
     "country": "País de destinació",
-    "consent": "En enviar, acceptes que fem servir aquestes dades per preparar el teu pressupost, tal com s'explica a la nostra <link>política de privacitat</link>."
+    "consent": "En enviar, acceptes que fem servir aquestes dades per preparar el teu pressupost, tal com s'explica a la nostra <link>política de privacitat</link>.",
+    "stepsTitle": "Com funciona",
+    "steps": {
+      "s1": {
+        "title": "Explica'ns el teu pla",
+        "text": "Tria un servei i omple el que sàpigues. Dates aproximades ja serveixen."
+      },
+      "s2": {
+        "title": "Preparem opcions",
+        "text": "Revisem vols, hotels i visats i t'enviem un pressupost clar amb el preu total."
+      },
+      "s3": {
+        "title": "Confirma i viatja",
+        "text": "Reserva quan ho tinguis clar. Seguim per WhatsApp pel que necessitis."
+      }
+    },
+    "talk": "Prefereixes parlar?",
+    "talkText": "Truca'ns o escriu-nos directament i t'ajudem a organitzar-ho.",
+    "whatsappLabel": "WhatsApp"
   },
   "msg": {
     "heading": "Sol·licitud de viatge",
@@ -249,13 +267,6 @@
     "needDate": "Tria la data d'anada",
     "quoteTitle": "Explica'ns què necessites i t'enviem el preu complet.",
     "quoteCta": "Continuar"
-  },
-  "fares": {
-    "title": "Vols des de Barcelona",
-    "subtitle": "Tarifes d'anada més barates trobades recentment. Els preus canvien; toca per veure els d'avui.",
-    "direct": "Directe",
-    "stops": "{count, plural, one {1 escala} other {# escales}}",
-    "on": "el {date}"
   },
   "about": {
     "title": "Sobre Mustafa Travels",

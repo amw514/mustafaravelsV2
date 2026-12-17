@@ -187,7 +187,25 @@
     "nationality": "Nationality",
     "nationalityPlaceholder": "e.g. Pakistani",
     "country": "Destination country",
-    "consent": "By sending, you agree that we use these details to prepare your quote, as explained in our <link>privacy policy</link>."
+    "consent": "By sending, you agree that we use these details to prepare your quote, as explained in our <link>privacy policy</link>.",
+    "stepsTitle": "How it works",
+    "steps": {
+      "s1": {
+        "title": "Tell us your plans",
+        "text": "Pick a service and fill in what you know. Rough dates are fine."
+      },
+      "s2": {
+        "title": "We prepare options",
+        "text": "We check flights, hotels and visas, then send a clear quote with the full price."
+      },
+      "s3": {
+        "title": "Confirm and travel",
+        "text": "Book when you are happy. We stay on WhatsApp for anything on the way."
+      }
+    },
+    "talk": "Prefer to talk?",
+    "talkText": "Call or message us directly and we will help you plan it.",
+    "whatsappLabel": "WhatsApp"
   },
   "msg": {
     "heading": "Trip request",
@@ -249,13 +267,6 @@
     "needDate": "Choose a departure date",
     "quoteTitle": "Tell us what you need and we will send a full price.",
     "quoteCta": "Continue"
-  },
-  "fares": {
-    "title": "Fares from Barcelona",
-    "subtitle": "Lowest one-way fares found recently. Prices change; tap to see today's.",
-    "direct": "Direct",
-    "stops": "{count, plural, one {1 stop} other {# stops}}",
-    "on": "on {date}"
   },
   "about": {
     "title": "About Mustafa Travels",

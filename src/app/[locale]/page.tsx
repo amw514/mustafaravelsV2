@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons";
 import { getPublishedPackages, getSiteData } from "@/lib/convex-server";
 import { formatEur, packageText } from "@/lib/format";
 import { telLink, whatsappLink } from "@/lib/site";
@@ -12,7 +13,6 @@ import { SearchPanel } from "@/components/search-panel";
 import { popularRoutes } from "@/lib/flights";
 import { HeroSlides } from "@/components/hero-slides";
 import { AboutSection } from "@/components/about-section";
-import { FaresSection } from "@/components/fares-section";
 import { PostCard } from "@/components/post-card";
 import { GoogleReviews, Testimonials } from "@/components/reviews-section";
 import { OfficeMap } from "@/components/office-map";
@@ -36,6 +36,9 @@ export default async function Home({ params, searchParams }: { params: Promise<{
     convexConfigured ? fetchQuery(api.posts.listPublished, { limit: 3 }).catch(() => []) : Promise.resolve([]),
   ]);
 
+  // Show the WhatsApp number as written in the phone list when it is there.
+  const waDigits = settings.whatsapp.replace(/\D/g, "");
+  const waPhone = settings.phones.find((p) => p.replace(/\D/g, "") === waDigits) ?? `+${waDigits}`;
   const initial = {
     service: services.includes(q.service as Service) ? (q.service as Service) : undefined,
     travelMonth: /^\d{4}-\d{2}$/.test(q.travelMonth ?? "") ? q.travelMonth : undefined,
@@ -132,8 +135,6 @@ export default async function Home({ params, searchParams }: { params: Promise<{
           }))}
         />
       </section>
-
-      <FaresSection locale={locale} />
 
       {/* Offers */}
       {offers.length > 0 && (
@@ -256,12 +257,53 @@ export default async function Home({ params, searchParams }: { params: Promise<{
 
       {/* Quote form */}
       <section id="quote" className="scroll-mt-16 bg-sand/60">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.7fr_1fr] lg:gap-16">
-          <div className="lg:sticky lg:top-24 lg:self-start">
+        {/* Phones: title, form, then the guide. Desktop: title and guide on the left, form on the right. */}
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-10 px-5 py-24 sm:px-8 lg:grid-cols-[0.7fr_1fr] lg:grid-rows-[auto_1fr]">
+          <div className="lg:col-start-1 lg:row-start-1">
             <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("request.title")}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{t("request.subtitle")}</p>
           </div>
-          <div className="rounded-2xl bg-paper p-5 shadow-soft sm:p-8">
+
+          <div className="order-last lg:order-none lg:col-start-1 lg:row-start-2">
+            <h3 className="text-sm font-medium text-muted">{t("request.stepsTitle")}</h3>
+            <ol className="mt-5 grid max-w-md gap-6">
+              {(["s1", "s2", "s3"] as const).map((s, i) => (
+                <li key={s} className="flex gap-4">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold/50 font-display text-sm font-semibold text-gold tabular">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium">{t(`request.steps.${s}.title`)}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{t(`request.steps.${s}.text`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-12 max-w-md rounded-2xl border border-line bg-card/70 p-6">
+              <p className="font-display text-lg font-semibold">{t("request.talk")}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{t("request.talkText")}</p>
+              <div className="mt-5 grid gap-2.5 text-sm" dir="ltr">
+                <a href={whatsappLink(settings.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 font-medium hover:text-whatsapp">
+                  <WhatsAppIcon className="size-4 text-whatsapp" /> {t("request.whatsappLabel")} · <span className="tabular">{waPhone}</span>
+                </a>
+                {settings.phones.filter((p) => p !== waPhone).map((p) => (
+                  <a key={p} href={telLink(p)} className="inline-flex items-center gap-2.5 text-muted hover:text-ink">
+                    <Phone size={15} /> <span className="tabular">{p}</span>
+                  </a>
+                ))}
+                <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2.5 break-all text-muted hover:text-ink">
+                  <Mail size={15} /> {settings.email}
+                </a>
+              </div>
+              {settings.hours && (
+                <p className="mt-4 flex gap-2.5 border-t border-line pt-4 text-xs leading-relaxed whitespace-pre-line text-muted" dir="ltr">
+                  <Clock size={14} className="mt-0.5 shrink-0" /> {settings.hours}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="rounded-2xl bg-paper p-5 shadow-soft sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <TripRequestForm
               key={JSON.stringify(initial)}
               initial={initial}

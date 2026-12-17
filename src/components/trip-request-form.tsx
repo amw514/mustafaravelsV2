@@ -307,16 +307,18 @@ export function TripRequestForm({
           </>
         )}
 
-        <div className="grid grid-cols-3 items-end gap-3 sm:col-span-2">
+        {/* Sits beside the last date field when that row has a free cell. */}
+        <label className="flex items-center gap-2.5 text-sm sm:self-end sm:pb-3.5">
+          <input type="checkbox" name="flexible" className="size-4 accent-accent" />
+          {t("flexible")}
+        </label>
+
+        <div className="grid grid-cols-3 items-end gap-2 sm:col-span-2 sm:gap-3">
           <Stepper label={t("adults")} value={adults} min={1} max={max} onChange={setAdults} />
           <Stepper label={t("children")} hint={t("childrenHint")} value={children} max={max} onChange={setChildren} />
           <Stepper label={t("infants")} hint={t("infantsHint")} value={infants} max={max} onChange={setInfants} />
         </div>
 
-        <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
-          <input type="checkbox" name="flexible" className="size-4 accent-accent" />
-          {t("flexible")}
-        </label>
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
@@ -335,14 +337,16 @@ export function TripRequestForm({
         </Field>
       </fieldset>
 
-      <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-        <button type="submit" value="whatsapp" className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-5 py-3.5 text-[15px] font-medium text-white shadow-soft transition hover:brightness-95 active:scale-[0.98]">
-          <WhatsAppIcon className="size-5" /> {t("sendWhatsapp")}
-        </button>
-        <button type="submit" value="email" className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-card px-5 py-3.5 text-[15px] font-medium transition hover:border-ink active:scale-[0.98]">
-          <Mail size={18} /> {t("sendEmail")}
-        </button>
-        <p className="text-xs leading-relaxed text-muted sm:ms-auto sm:max-w-64">
+      <div className="grid gap-4 border-t border-line pt-6">
+        <div className="grid gap-3 sm:grid-cols-[1.4fr_1fr]">
+          <button type="submit" value="whatsapp" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-whatsapp px-5 py-3.5 text-[15px] font-medium text-white shadow-soft transition hover:brightness-95 active:scale-[0.98]">
+            <WhatsAppIcon className="size-5" /> {t("sendWhatsapp")}
+          </button>
+          <button type="submit" value="email" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-card px-5 py-3.5 text-[15px] font-medium transition hover:border-ink active:scale-[0.98]">
+            <Mail size={18} /> {t("sendEmail")}
+          </button>
+        </div>
+        <p className="text-xs leading-relaxed text-muted">
           {t.rich("consent", {
             link: (chunks) => (
               <Link href="/legal/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
@@ -398,9 +402,9 @@ function Stepper({
   onChange: (n: number) => void;
 }) {
   const id = useId();
-  const btn = "grid size-9 place-items-center rounded-md text-muted transition hover:bg-sand hover:text-ink disabled:opacity-30 active:scale-95";
+  const btn = "grid size-8 place-items-center sm:size-9 rounded-md text-muted transition hover:bg-sand hover:text-ink disabled:opacity-30 active:scale-95";
   return (
-    <div className="grid gap-1.5 text-sm">
+    <div className="grid min-w-0 gap-1.5 text-sm">
       <span id={id} className="font-medium">
         {label}
         {hint && <span className="block text-xs font-normal text-muted">{hint}</span>}

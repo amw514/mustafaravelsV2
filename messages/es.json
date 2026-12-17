@@ -187,7 +187,25 @@
     "nationality": "Nacionalidad",
     "nationalityPlaceholder": "p. ej. pakistaní",
     "country": "País de destino",
-    "consent": "Al enviar, aceptas que usemos estos datos para preparar tu presupuesto, como se explica en nuestra <link>política de privacidad</link>."
+    "consent": "Al enviar, aceptas que usemos estos datos para preparar tu presupuesto, como se explica en nuestra <link>política de privacidad</link>.",
+    "stepsTitle": "Cómo funciona",
+    "steps": {
+      "s1": {
+        "title": "Cuéntanos tu plan",
+        "text": "Elige un servicio y rellena lo que sepas. Fechas aproximadas valen."
+      },
+      "s2": {
+        "title": "Preparamos opciones",
+        "text": "Revisamos vuelos, hoteles y visados y te enviamos un presupuesto claro con el precio total."
+      },
+      "s3": {
+        "title": "Confirma y viaja",
+        "text": "Reserva cuando lo tengas claro. Seguimos por WhatsApp para lo que necesites."
+      }
+    },
+    "talk": "¿Prefieres hablar?",
+    "talkText": "Llámanos o escríbenos directamente y te ayudamos a organizarlo.",
+    "whatsappLabel": "WhatsApp"
   },
   "msg": {
     "heading": "Solicitud de viaje",
@@ -249,13 +267,6 @@
     "needDate": "Elige la fecha de ida",
     "quoteTitle": "Cuéntanos qué necesitas y te enviamos el precio completo.",
     "quoteCta": "Continuar"
-  },
-  "fares": {
-    "title": "Vuelos desde Barcelona",
-    "subtitle": "Tarifas de solo ida más baratas encontradas recientemente. Los precios cambian; toca para ver los de hoy.",
-    "direct": "Directo",
-    "stops": "{count, plural, one {1 escala} other {# escalas}}",
-    "on": "el {date}"
   },
   "about": {
     "title": "Sobre Mustafa Travels",

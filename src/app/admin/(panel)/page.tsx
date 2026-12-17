@@ -25,7 +25,6 @@ export default async function Overview() {
     { done: s.setup.taxId, label: "Add the company CIF for the legal pages", href: "/admin/settings" },
     { done: s.setup.aboutPhoto, label: "Upload your photo for the About section", href: "/admin/about" },
     { done: s.setup.hasPackagesPrices, label: "Add room prices (quad / triple / double) to packages", href: "/admin/packages" },
-    { done: Boolean(process.env.TRAVELPAYOUTS_TOKEN), label: "Add TRAVELPAYOUTS_TOKEN to show live fares", href: null },
     { done: Boolean(process.env.GOOGLE_MAPS_API_KEY), label: "Add GOOGLE_MAPS_API_KEY to show live Google reviews", href: "/admin/reviews" },
     { done: Boolean(process.env.NEXT_PUBLIC_SITE_URL), label: "Set NEXT_PUBLIC_SITE_URL to the real domain before launch", href: null },
   ];
