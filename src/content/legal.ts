@@ -93,7 +93,7 @@ Puedes pedir acceso, rectificación, supresión, oposición, limitación y porta
 - **NEXT_LOCALE** — recuerda el idioma que elegiste. Técnica, se elimina al cerrar el navegador.
 - **mt_admin** — mantiene la sesión del personal en el panel de administración. Técnica, solo para el personal, 14 días.
 
-Las fuentes y las imágenes se sirven desde nuestro propio dominio. El mapa de Google solo se carga si pulsas «Ver mapa»; a partir de ahí, Google puede usar sus cookies. Si haces clic en WhatsApp, Google o Aviasales, esos sitios aplican sus propias cookies.
+Las fuentes y las imágenes se sirven desde nuestro propio dominio. La página de inicio muestra un mapa de Google insertado, que se carga desde los servidores de Google cuando llegas a esa parte de la página; Google puede usar sus propias cookies en él. Si haces clic en WhatsApp, Google o Aviasales, esos sitios aplican sus propias cookies.
 
 Puedes borrar las cookies desde la configuración de tu navegador en cualquier momento.
 
@@ -171,7 +171,7 @@ Last updated: ${d.updated}.`,
 - **NEXT_LOCALE** — remembers the language you chose. Technical, deleted when you close the browser.
 - **mt_admin** — keeps staff signed in to the admin panel. Technical, staff only, 14 days.
 
-Fonts and images are served from our own domain. The Google map only loads if you press “Show map”; from then on Google may use its cookies. If you click through to WhatsApp, Google or Aviasales, those sites apply their own cookies.
+Fonts and images are served from our own domain. The home page shows an embedded Google map, which loads from Google’s servers when you scroll to it; Google may use its own cookies in it. If you click through to WhatsApp, Google or Aviasales, those sites apply their own cookies.
 
 You can delete cookies in your browser settings at any time.
 

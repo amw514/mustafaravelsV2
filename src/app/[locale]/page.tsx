@@ -354,8 +354,6 @@ export default async function Home({ params, searchParams }: { params: Promise<{
           <OfficeMap
             query="Mustafa Travels & Tours S.L., Rambla de Badal 141, 08028 Barcelona"
             address={settings.offices[0]?.address ?? "Rambla de Badal, 141, Barcelona"}
-            mapsUrl={google.mapsUrl ?? `https://www.google.com/maps/place/?q=place_id:${google.placeId}`}
-            labels={{ show: t("contact.showMap"), open: t("contact.openMaps"), note: t("contact.mapNote") }}
           />
         </div>
       </section>

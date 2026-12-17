@@ -220,10 +220,7 @@
     "offices": "Oficinas",
     "phones": "Teléfono",
     "email": "Email",
-    "directions": "Cómo llegar",
-    "showMap": "Ver mapa",
-    "openMaps": "Abrir en Google Maps",
-    "mapNote": "El mapa se carga desde Google al pulsar el botón."
+    "directions": "Cómo llegar"
   },
   "footer": {
     "about": "Agencia de viajes en Barcelona que organiza Umrah, Ziarat, vuelos y vacaciones para familias y grupos.",
