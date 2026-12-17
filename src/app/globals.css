@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light mode of the Night & Gold brand: ivory with night-black and gold
+     (dark mode: [data-theme="night"]). */
+  --color-paper: #f6f1e6;
+  --color-sand: #ece4d3;
+  --color-card: #fcf9f2;
+  --color-ink: #16130f;
+  --color-muted: #6c6455;
+  --color-line: #e3d8c2;
+  --color-accent: #14201b;
+  --color-accent-soft: #e9e4d6;
+  --color-gold: #b8862b;
+  --color-whatsapp: #1fa855;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-arabic: var(--font-naskh), var(--font-geist), sans-serif;
+  --font-urdu: var(--font-nastaliq), var(--font-naskh), sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(60 45 20 / 0.05), 0 8px 24px -8px rgb(60 45 20 / 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper grain so large flat areas don't feel sterile. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Right-to-left scripts get their own typefaces; the Latin display face has
+   no Arabic glyphs, so headings use the script font too. */
+html[lang="ar"] body,
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+html[lang="ur"] body,
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
+  line-height: 2;
+}
+/* Nastaliq is tall and wide: shrink display headings a step. */
+html[lang="ur"] h1.font-display {
+  zoom: 0.78;
+}
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3 {
+  line-height: 1.9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* The brand wordmark stays in its Latin face in every language. */
+.font-brand {
+  font-family: var(--font-bricolage), var(--font-geist), sans-serif !important;
+  line-height: 1.1;
+}
+/* Nastaliq's tall line-height makes form controls bulky. */
+html[lang="ur"] :is(input, select, textarea, button) {
+  line-height: 1.5;
+}
+
+@media print {
+  .grain::after {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+}
+
+/* Article editor (admin) — mirrors the blog's typography. */
+.article-editor {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.article-editor > * + * {
+  margin-top: 1rem;
+}
+.article-editor h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+}
+.article-editor h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+.article-editor ul {
+  list-style: disc;
+  padding-inline-start: 1.4rem;
+}
+.article-editor ol {
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+}
+.article-editor blockquote {
+  border-inline-start: 4px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  padding-inline-start: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.article-editor a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.article-editor hr {
+  border-color: var(--color-line);
+  margin: 2rem 0;
+}
+.article-editor img {
+  border-radius: 0.75rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+.article-editor img.ProseMirror-selectednode {
+  outline: 3px solid var(--color-accent);
+}
+.article-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-muted);
+  opacity: 0.6;
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+}
+
+
+/* ------------------------------------------------------------------
+   Night & Gold: light (default) and dark mode.
+   Dark mode is data-theme="night" on <html>, set by the toggle or the
+   visitor's system preference before first paint.
+   ------------------------------------------------------------------ */
+:root {
+  --logo-bg: #14201b;
+  --logo-fg: #f6f1e6;
+  --logo-line: #d4a24c;
+  --page-glow: rgb(201 150 47 / 0.22);
+  /* Star-and-cross: eight-pointed stars whose tips meet, forming crosses. */
+  --page-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M68.28 40.00 L60.00 48.28 L60.00 60.00 L48.28 60.00 L40.00 68.28 L31.72 60.00 L20.00 60.00 L20.00 48.28 L11.72 40.00 L20.00 31.72 L20.00 20.00 L31.72 20.00 L40.00 11.72 L48.28 20.00 L60.00 20.00 L60.00 31.72Z M28.28 0.00 L20.00 8.28 L20.00 20.00 L8.28 20.00 L0.00 28.28 L-8.28 20.00 L-20.00 20.00 L-20.00 8.28 L-28.28 0.00 L-20.00 -8.28 L-20.00 -20.00 L-8.28 -20.00 L-0.00 -28.28 L8.28 -20.00 L20.00 -20.00 L20.00 -8.28Z M108.28 0.00 L100.00 8.28 L100.00 20.00 L88.28 20.00 L80.00 28.28 L71.72 20.00 L60.00 20.00 L60.00 8.28 L51.72 0.00 L60.00 -8.28 L60.00 -20.00 L71.72 -20.00 L80.00 -28.28 L88.28 -20.00 L100.00 -20.00 L100.00 -8.28Z M28.28 80.00 L20.00 88.28 L20.00 100.00 L8.28 100.00 L0.00 108.28 L-8.28 100.00 L-20.00 100.00 L-20.00 88.28 L-28.28 80.00 L-20.00 71.72 L-20.00 60.00 L-8.28 60.00 L-0.00 51.72 L8.28 60.00 L20.00 60.00 L20.00 71.72Z M108.28 80.00 L100.00 88.28 L100.00 100.00 L88.28 100.00 L80.00 108.28 L71.72 100.00 L60.00 100.00 L60.00 88.28 L51.72 80.00 L60.00 71.72 L60.00 60.00 L71.72 60.00 L80.00 51.72 L88.28 60.00 L100.00 60.00 L100.00 71.72Z' fill='%23c9962f' fill-opacity='0.015' stroke='%23a8782a' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M48.31 43.44 L43.44 48.31 L36.56 48.31 L31.69 43.44 L31.69 36.56 L36.56 31.69 L43.44 31.69 L48.31 36.56Z M8.31 3.44 L3.44 8.31 L-3.44 8.31 L-8.31 3.44 L-8.31 -3.44 L-3.44 -8.31 L3.44 -8.31 L8.31 -3.44Z M88.31 3.44 L83.44 8.31 L76.56 8.31 L71.69 3.44 L71.69 -3.44 L76.56 -8.31 L83.44 -8.31 L88.31 -3.44Z M8.31 83.44 L3.44 88.31 L-3.44 88.31 L-8.31 83.44 L-8.31 76.56 L-3.44 71.69 L3.44 71.69 L8.31 76.56Z M88.31 83.44 L83.44 88.31 L76.56 88.31 L71.69 83.44 L71.69 76.56 L76.56 71.69 L83.44 71.69 L88.31 76.56Z' fill='none' stroke='%23a8782a' stroke-opacity='0.08' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+[data-theme="night"] {
+  --color-paper: #0f1311;
+  --color-sand: #1a201c;
+  --color-card: #161b18;
+  --color-ink: #f3eee3;
+  --color-muted: #a7a194;
+  --color-line: #2a322d;
+  --color-accent: #d4a24c;
+  --color-accent-soft: #2b2617;
+  --color-gold: #ddb05a;
+  --logo-bg: #d4a24c;
+  --logo-fg: #0f1311;
+  --logo-line: #0f1311;
+  --page-glow: rgb(212 162 76 / 0.12);
+  --page-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M68.28 40.00 L60.00 48.28 L60.00 60.00 L48.28 60.00 L40.00 68.28 L31.72 60.00 L20.00 60.00 L20.00 48.28 L11.72 40.00 L20.00 31.72 L20.00 20.00 L31.72 20.00 L40.00 11.72 L48.28 20.00 L60.00 20.00 L60.00 31.72Z M28.28 0.00 L20.00 8.28 L20.00 20.00 L8.28 20.00 L0.00 28.28 L-8.28 20.00 L-20.00 20.00 L-20.00 8.28 L-28.28 0.00 L-20.00 -8.28 L-20.00 -20.00 L-8.28 -20.00 L-0.00 -28.28 L8.28 -20.00 L20.00 -20.00 L20.00 -8.28Z M108.28 0.00 L100.00 8.28 L100.00 20.00 L88.28 20.00 L80.00 28.28 L71.72 20.00 L60.00 20.00 L60.00 8.28 L51.72 0.00 L60.00 -8.28 L60.00 -20.00 L71.72 -20.00 L80.00 -28.28 L88.28 -20.00 L100.00 -20.00 L100.00 -8.28Z M28.28 80.00 L20.00 88.28 L20.00 100.00 L8.28 100.00 L0.00 108.28 L-8.28 100.00 L-20.00 100.00 L-20.00 88.28 L-28.28 80.00 L-20.00 71.72 L-20.00 60.00 L-8.28 60.00 L-0.00 51.72 L8.28 60.00 L20.00 60.00 L20.00 71.72Z M108.28 80.00 L100.00 88.28 L100.00 100.00 L88.28 100.00 L80.00 108.28 L71.72 100.00 L60.00 100.00 L60.00 88.28 L51.72 80.00 L60.00 71.72 L60.00 60.00 L71.72 60.00 L80.00 51.72 L88.28 60.00 L100.00 60.00 L100.00 71.72Z' fill='%23d4a24c' fill-opacity='0.008' stroke='%23d4a24c' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M48.31 43.44 L43.44 48.31 L36.56 48.31 L31.69 43.44 L31.69 36.56 L36.56 31.69 L43.44 31.69 L48.31 36.56Z M8.31 3.44 L3.44 8.31 L-3.44 8.31 L-8.31 3.44 L-8.31 -3.44 L-3.44 -8.31 L3.44 -8.31 L8.31 -3.44Z M88.31 3.44 L83.44 8.31 L76.56 8.31 L71.69 3.44 L71.69 -3.44 L76.56 -8.31 L83.44 -8.31 L88.31 -3.44Z M8.31 83.44 L3.44 88.31 L-3.44 88.31 L-8.31 83.44 L-8.31 76.56 L-3.44 71.69 L3.44 71.69 L8.31 76.56Z M88.31 83.44 L83.44 88.31 L76.56 88.31 L71.69 83.44 L71.69 76.56 L76.56 71.69 L83.44 71.69 L88.31 76.56Z' fill='none' stroke='%23d4a24c' stroke-opacity='0.05' stroke-width='0.8'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+[data-theme="night"] .grain::after {
+  opacity: 0.03;
+}
+
+/* Textured page background instead of flat white: a warm glow at the top,
+   the star lattice, fading out towards the bottom of each screen. */
+body {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(1100px 520px at 50% -160px, var(--page-glow), transparent 70%),
+    var(--page-pattern);
+  background-size: 100% 100vh, 112px 112px;
+  background-repeat: no-repeat, repeat;
+  background-attachment: scroll, fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12) translate3d(1.5%, 1%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 8s ease-out both;
+}
+
+.when-dark {
+  display: none;
+}
+[data-theme="night"] .when-dark {
+  display: block;
+}
+[data-theme="night"] .when-light {
+  display: none;
+}
